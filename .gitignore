@@ -1,0 +1,11 @@
+/_build/
+/.mooncakes/
+/.repos/
+/target/
+/release-local/
+/research/
+/demo-output/
+/output/
+__pycache__/
+*.pyc
+.DS_Store
