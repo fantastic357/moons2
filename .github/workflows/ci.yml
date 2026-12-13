@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@main
+
+      - name: Print toolchain version
+        run: moon version --all
+
+      - name: Format check
+        run: moon fmt --check
+
+      - name: Static check (deny warnings)
+        run: moon check --deny-warn
+
+      - name: Test wasm-gc
+        run: moon test --target wasm-gc
+
+      - name: Test wasm
+        run: moon test --target wasm
+
+      - name: Test js
+        run: moon test --target js
+
+      - name: Test native
+        run: moon test --target native
+
+      - name: Run CLI demo and benchmark
+        run: |
+          moon run --target native cmd/moons2 -- demo
+          moon run --target native cmd/moons2 -- bench 500
+
+      - name: Verify package archive file list
+        run: moon package --list
+
+  oracle-cross-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@main
+
+      - name: Build native release CLI
+        run: moon build --target native --release
+
+      - name: Set up Python and install s2sphere
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python s2sphere differential oracle (470 cases)
+        run: |
+          python3 -m pip install --quiet s2sphere
+          python3 scripts/diff_oracle.py
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+
+      - name: Run Go golang/geo/s2 differential oracle (261 cases)
+        env:
+          MOONS2_CLI: ${{ github.workspace }}/_build/native/release/build/cmd/moons2/moons2
+        run: |
+          cd scripts/diff_oracle_go
+          go get github.com/golang/geo@b8a198b3c3177c46fe561c0de25393107c3e0124
+          go mod tidy
+          go run .
