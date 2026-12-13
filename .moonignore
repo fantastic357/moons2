@@ -9,6 +9,8 @@
 /demo-output/
 /output/
 /submission-proposal.md
+/project-proposal.md
+/docs/
 /scripts/
 __pycache__/
 *.pyc
