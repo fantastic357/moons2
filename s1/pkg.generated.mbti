@@ -58,8 +58,10 @@ pub fn ChordAngle::is_infinity(Self) -> Bool
 pub fn ChordAngle::is_special(Self) -> Bool
 pub fn ChordAngle::is_valid(Self) -> Bool
 pub fn ChordAngle::length2(Self) -> Double
+pub fn ChordAngle::max(Self, Self) -> Self
 pub fn ChordAngle::max_angle_error(Self) -> Double
 pub fn ChordAngle::max_point_error(Self) -> Double
+pub fn ChordAngle::min(Self, Self) -> Self
 pub fn ChordAngle::negative() -> Self
 pub fn ChordAngle::predecessor(Self) -> Self
 pub fn ChordAngle::right() -> Self

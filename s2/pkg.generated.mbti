@@ -1,0 +1,492 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "fantastic357/moons2/s2"
+
+import {
+  "fantastic357/moons2/r1",
+  "fantastic357/moons2/r2",
+  "fantastic357/moons2/r3",
+  "fantastic357/moons2/s1",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const EARTH_RADIUS_KM : Double = 6371.01
+
+pub const FACE_BITS : Int32 = 3
+
+pub const MACHINE_EPSILON64 : Double = 2.220446049250313080847263336181640625e-16
+
+pub const MAX_DIAG_ASPECT : Double = 1.73205080756887729352744634150587236694280525381038062805580
+
+pub const MAX_EDGE_ASPECT : Double = 1.442615274452682920
+
+pub const MAX_LEVEL : Int32 = 30
+
+pub const MAX_SIZE : Int32 = 1073741824
+
+pub const MAX_SI_TI : UInt32 = 0x8000_0000
+
+pub const NUM_FACES : Int32 = 6
+
+pub const POS_BITS : Int32 = 61
+
+pub fn angle_contains_vertex(Point, Point, Point) -> Bool
+
+pub let avg_angle_span_metric : Metric
+
+pub let avg_area_metric : Metric
+
+pub let avg_diag_metric : Metric
+
+pub let avg_edge_metric : Metric
+
+pub let avg_width_metric : Metric
+
+pub fn cell_id_from_face_ij(Int32, Int32, Int32) -> CellID
+
+pub fn chord_angle_between_points(Point, Point) -> @s1.ChordAngle
+
+pub fn clip_to_face(Point, Point, Int32) -> (@r2.Point, @r2.Point)?
+
+pub fn clip_to_padded_face(Point, Point, Int32, Double) -> (@r2.Point, @r2.Point)?
+
+pub fn compare_distance(Point, Point, @s1.ChordAngle) -> Int32
+
+pub fn compare_distances(Point, Point, Point) -> Int32
+
+pub fn crossing_sign(Point, Point, Point, Point) -> Crossing
+
+pub fn distance_fraction(Point, Point, Point) -> Double
+
+pub fn distance_from_segment(Point, Point, Point) -> @s1.Angle
+
+pub fn edge_intersects_rect(@r2.Point, @r2.Point, @r2.Rect) -> Bool
+
+pub fn edge_or_vertex_crossing(Point, Point, Point, Point) -> Bool
+
+pub fn edge_true_centroid(Point, Point) -> Point
+
+pub fn exact_sign(Point, Point, Point, Bool) -> Direction
+
+pub fn expensive_sign(Point, Point, Point) -> Direction
+
+pub fn face_from_vec(@r3.Vector) -> Int32
+
+pub fn face_segments(Point, Point) -> Array[FaceSegment]
+
+pub fn face_si_ti_to_xyz(Int32, UInt32, UInt32) -> Point
+
+pub fn face_uv_to_xyz(Int32, Double, Double) -> @r3.Vector
+
+pub fn face_xyz_to_uv(Int32, Point) -> (Double, Double)?
+
+pub fn face_xyz_to_uvw(Int32, Point) -> Point
+
+pub fn girard_area(Point, Point, Point) -> Double
+
+pub fn ij_to_st_min(Int32) -> Double
+
+pub fn interpolate(Double, Point, Point) -> Point
+
+pub fn interpolate_at_distance(@s1.Angle, Point, Point) -> Point
+
+pub fn intersection(Point, Point, Point, Point) -> Point
+
+pub fn is_distance_less(Point, Point, Point, @s1.ChordAngle) -> Bool
+
+pub fn lsb_for_level(Int32) -> UInt64
+
+pub let max_angle_span_metric : Metric
+
+pub let max_area_metric : Metric
+
+pub let max_diag_metric : Metric
+
+pub let max_edge_metric : Metric
+
+pub let max_width_metric : Metric
+
+pub let min_angle_span_metric : Metric
+
+pub let min_area_metric : Metric
+
+pub let min_diag_metric : Metric
+
+pub let min_edge_metric : Metric
+
+pub let min_width_metric : Metric
+
+pub fn ordered_ccw(Point, Point, Point, Point) -> Bool
+
+pub fn ortho(Point) -> Point
+
+pub fn planar_centroid(Point, Point, Point) -> Point
+
+pub fn point_angle(Point, Point, Point) -> @s1.Angle
+
+pub fn point_area(Point, Point, Point) -> Double
+
+pub fn project(Point, Point, Point) -> Point
+
+pub fn regular_points(Point, @s1.Angle, Int32) -> Array[Point]
+
+pub fn robust_sign(Point, Point, Point) -> Direction
+
+pub fn rotate(Point, Point, @s1.Angle) -> Point
+
+pub let sentinel_cell_id : CellID
+
+pub fn si_ti_to_st(UInt32) -> Double
+
+pub fn sign(Point, Point, Point) -> Bool
+
+pub fn sign_dot_prod(Point, Point) -> Int32
+
+pub fn signed_area(Point, Point, Point) -> Double
+
+pub fn size_ij(Int32) -> Int32
+
+pub fn st_to_ij(Double) -> Int32
+
+pub fn st_to_si_ti(Double) -> UInt32
+
+pub fn st_to_uv(Double) -> Double
+
+pub fn triage_sign(Point, Point, Point) -> Direction
+
+pub fn true_centroid(Point, Point, Point) -> Point
+
+pub fn turn_angle(Point, Point, Point) -> @s1.Angle
+
+pub fn u_axis(Int32) -> Point
+
+pub fn u_norm(Int32, Double) -> @r3.Vector
+
+pub fn unit_norm(Int32) -> Point
+
+pub fn update_max_distance(Point, Point, Point, @s1.ChordAngle) -> (@s1.ChordAngle, Bool)
+
+pub fn update_min_distance(Point, Point, Point, @s1.ChordAngle) -> (@s1.ChordAngle, Bool)
+
+pub fn update_min_interior_distance(Point, Point, Point, @s1.ChordAngle) -> (@s1.ChordAngle, Bool)
+
+pub fn uv_to_st(Double) -> Double
+
+pub fn v_axis(Int32) -> Point
+
+pub fn v_norm(Int32, Double) -> @r3.Vector
+
+pub fn valid_face_xyz_to_uv(Int32, @r3.Vector) -> (Double, Double)
+
+pub fn vertex_crossing(Point, Point, Point, Point) -> Bool
+
+pub fn xyz_to_face_uv(@r3.Vector) -> (Int32, Double, Double)
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Cap {
+  center : Point
+  radius : @s1.ChordAngle
+}
+pub fn Cap::add_cap(Self, Self) -> Self
+pub fn Cap::add_point(Self, Point) -> Self
+pub fn Cap::approx_equal(Self, Self, max_error? : Double) -> Bool
+pub fn Cap::area(Self) -> Double
+pub fn Cap::cap_bound(Self) -> Self
+pub fn Cap::cell_union_bound(Self) -> Array[CellID]
+pub fn Cap::center(Self) -> Point
+pub fn Cap::centroid(Self) -> Point
+pub fn Cap::chord_radius(Self) -> @s1.ChordAngle
+pub fn Cap::complement(Self) -> Self
+pub fn Cap::contains(Self, Self) -> Bool
+pub fn Cap::contains_cell(Self, Cell) -> Bool
+pub fn Cap::contains_point(Self, Point) -> Bool
+pub fn Cap::empty() -> Self
+pub fn Cap::equal(Self, Self) -> Bool
+pub fn Cap::expanded(Self, @s1.Angle) -> Self
+pub fn Cap::from_center_angle(Point, @s1.Angle) -> Self
+pub fn Cap::from_center_area(Point, Double) -> Self
+pub fn Cap::from_center_chord_angle(Point, @s1.ChordAngle) -> Self
+pub fn Cap::from_center_height(Point, Double) -> Self
+pub fn Cap::from_point(Point) -> Self
+pub fn Cap::full() -> Self
+pub fn Cap::height(Self) -> Double
+pub fn Cap::interior_contains_point(Self, Point) -> Bool
+pub fn Cap::interior_intersects(Self, Self) -> Bool
+pub fn Cap::intersects(Self, Self) -> Bool
+pub fn Cap::intersects_cell(Self, Cell) -> Bool
+pub fn Cap::is_empty(Self) -> Bool
+pub fn Cap::is_full(Self) -> Bool
+pub fn Cap::is_valid(Self) -> Bool
+pub fn Cap::radius(Self) -> @s1.Angle
+pub fn Cap::rect_bound(Self) -> Rect
+pub fn Cap::union(Self, Self) -> Self
+pub impl Show for Cap
+
+#derive(Eq, @debug.Debug)
+pub struct Cell {
+  face : Int32
+  level : Int32
+  orientation : Int32
+  id : CellID
+  uv : @r2.Rect
+}
+pub fn Cell::approx_area(Self) -> Double
+pub fn Cell::average_area(Self) -> Double
+pub fn Cell::bound_uv(Self) -> @r2.Rect
+pub fn Cell::boundary_distance(Self, Point) -> @s1.ChordAngle
+pub fn Cell::cap_bound(Self) -> Cap
+pub fn Cell::cell_union_bound(Self) -> Array[CellID]
+pub fn Cell::center(Self) -> Point
+pub fn Cell::children(Self) -> FixedArray[Self]?
+pub fn Cell::contains_cell(Self, Self) -> Bool
+pub fn Cell::contains_point(Self, Point) -> Bool
+pub fn Cell::distance(Self, Point) -> @s1.ChordAngle
+pub fn Cell::distance_to_cell(Self, Self) -> @s1.ChordAngle
+pub fn Cell::distance_to_edge(Self, Point, Point) -> @s1.ChordAngle
+pub fn Cell::edge(Self, Int32) -> Point
+pub fn Cell::edge_raw(Self, Int32) -> Point
+pub fn Cell::exact_area(Self) -> Double
+pub fn Cell::face(Self) -> Int32
+pub fn Cell::from_cell_id(CellID) -> Self
+pub fn Cell::from_lat_lng(LatLng) -> Self
+pub fn Cell::from_point(Point) -> Self
+pub fn Cell::id(Self) -> CellID
+pub fn Cell::intersects_cell(Self, Self) -> Bool
+pub fn Cell::is_leaf(Self) -> Bool
+pub fn Cell::level(Self) -> Int32
+pub fn Cell::max_distance(Self, Point) -> @s1.ChordAngle
+pub fn Cell::rect_bound(Self) -> Rect
+pub fn Cell::size_ij(Self) -> Int32
+pub fn Cell::size_st(Self) -> Double
+pub fn Cell::vertex(Self, Int32) -> Point
+pub fn Cell::vertex_raw(Self, Int32) -> Point
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct CellID(UInt64)
+pub fn CellID::advance(Self, Int64) -> Self
+pub fn CellID::advance_wrap(Self, Int64) -> Self
+pub fn CellID::all_neighbors(Self, Int32) -> Array[Self]
+pub fn CellID::bound_st(Self) -> @r2.Rect
+pub fn CellID::bound_uv(Self) -> @r2.Rect
+pub fn CellID::center_st(Self) -> @r2.Point
+pub fn CellID::center_uv(Self) -> @r2.Point
+pub fn CellID::child(Self, Int32) -> Self
+pub fn CellID::child_begin(Self) -> Self
+pub fn CellID::child_begin_at_level(Self, Int32) -> Self
+pub fn CellID::child_end(Self) -> Self
+pub fn CellID::child_end_at_level(Self, Int32) -> Self
+pub fn CellID::child_position(Self, Int32) -> Int32
+pub fn CellID::children(Self) -> FixedArray[Self]
+pub fn CellID::common_ancestor_level(Self, Self) -> Int32?
+pub fn CellID::contains(Self, Self) -> Bool
+pub fn CellID::distance_from_begin(Self) -> Int64
+pub fn CellID::edge_neighbors(Self) -> FixedArray[Self]
+pub fn CellID::face(Self) -> Int32
+pub fn CellID::face_ij_orientation(Self) -> (Int32, Int32, Int32, Int32)
+pub fn CellID::face_si_ti(Self) -> (Int32, UInt32, UInt32)
+pub fn CellID::from_face(Int32) -> Self
+pub fn CellID::from_face_pos_level(Int32, UInt64, Int32) -> Self
+pub fn CellID::from_lat_lng(LatLng) -> Self
+pub fn CellID::from_point(Point) -> Self
+pub fn CellID::from_string(String) -> Self
+pub fn CellID::from_token(String) -> Self
+pub fn CellID::immediate_parent(Self) -> Self
+pub fn CellID::intersects(Self, Self) -> Bool
+pub fn CellID::is_face(Self) -> Bool
+pub fn CellID::is_leaf(Self) -> Bool
+pub fn CellID::is_valid(Self) -> Bool
+pub fn CellID::lat_lng(Self) -> LatLng
+pub fn CellID::level(Self) -> Int32
+pub fn CellID::lsb(Self) -> UInt64
+pub fn CellID::max_tile(Self, Self) -> Self
+pub fn CellID::next(Self) -> Self
+pub fn CellID::next_wrap(Self) -> Self
+pub fn CellID::parent(Self, Int32) -> Self
+pub fn CellID::point(Self) -> Point
+pub fn CellID::pos(Self) -> UInt64
+pub fn CellID::prev(Self) -> Self
+pub fn CellID::prev_wrap(Self) -> Self
+pub fn CellID::range_max(Self) -> Self
+pub fn CellID::range_min(Self) -> Self
+pub fn CellID::raw(Self) -> UInt64
+pub fn CellID::raw_point(Self) -> @r3.Vector
+pub fn CellID::size_st(Self, Int32) -> Double
+pub fn CellID::to_string(Self) -> String
+pub fn CellID::to_token(Self) -> String
+pub fn CellID::vertex_neighbors(Self, Int32) -> Array[Self]
+pub impl Show for CellID
+
+#derive(Eq, @debug.Debug)
+pub struct CellUnion {
+  mut cell_ids : Array[CellID]
+}
+pub fn CellUnion::approx_area(Self) -> Double
+pub fn CellUnion::average_area(Self) -> Double
+pub fn CellUnion::cap_bound(Self) -> Cap
+pub fn CellUnion::cell_union_bound(Self) -> Array[CellID]
+pub fn CellUnion::contains(Self, Self) -> Bool
+pub fn CellUnion::contains_cell(Self, Cell) -> Bool
+pub fn CellUnion::contains_cell_id(Self, CellID) -> Bool
+pub fn CellUnion::contains_point(Self, Point) -> Bool
+pub fn CellUnion::denormalize(Self, Int32, Int32) -> Unit
+pub fn CellUnion::difference(Self, Self) -> Self
+pub fn CellUnion::empty() -> Self
+pub fn CellUnion::exact_area(Self) -> Double
+pub fn CellUnion::expand_at_level(Self, Int32) -> Unit
+pub fn CellUnion::expand_by_radius(Self, @s1.Angle, Int32) -> Unit
+pub fn CellUnion::from_ids(Array[CellID]) -> Self
+pub fn CellUnion::from_range(CellID, CellID) -> Self
+pub fn CellUnion::from_raw(Array[CellID]) -> Self
+pub fn CellUnion::ids(Self) -> Array[CellID]
+pub fn CellUnion::intersection(Self, Self) -> Self
+pub fn CellUnion::intersection_with_cell_id(Self, CellID) -> Self
+pub fn CellUnion::intersects(Self, Self) -> Bool
+pub fn CellUnion::intersects_cell(Self, Cell) -> Bool
+pub fn CellUnion::intersects_cell_id(Self, CellID) -> Bool
+pub fn CellUnion::is_empty(Self) -> Bool
+pub fn CellUnion::is_normalized(Self) -> Bool
+pub fn CellUnion::is_valid(Self) -> Bool
+pub fn CellUnion::leaf_cells_covered(Self) -> Int64
+pub fn CellUnion::length(Self) -> Int32
+pub fn CellUnion::normalize(Self) -> Unit
+pub fn CellUnion::rect_bound(Self) -> Rect
+pub fn CellUnion::union(Self, Self) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Crossing {
+  Cross
+  MaybeCross
+  DoNotCross
+}
+pub impl Show for Crossing
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Direction {
+  Clockwise
+  Indeterminate
+  CounterClockwise
+}
+pub fn Direction::from_int(Int32) -> Self
+pub fn Direction::negate(Self) -> Self
+pub fn Direction::to_int(Self) -> Int32
+
+pub struct EdgeCrosser {
+  a : Point
+  b : Point
+  a_tangent : Point
+  b_tangent : Point
+  mut c : Point
+  mut has_c : Bool
+  mut acb : Direction
+}
+pub fn EdgeCrosser::chain_crossing_sign(Self, Point) -> Crossing
+pub fn EdgeCrosser::crossing_sign(Self, Point, Point) -> Crossing
+pub fn EdgeCrosser::edge_or_vertex_chain_crossing(Self, Point) -> Bool
+pub fn EdgeCrosser::edge_or_vertex_crossing(Self, Point, Point) -> Bool
+pub fn EdgeCrosser::new(Point, Point) -> Self
+pub fn EdgeCrosser::new_chain(Point, Point, Point) -> Self
+pub fn EdgeCrosser::restart_at(Self, Point) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FaceSegment {
+  face : Int32
+  a : @r2.Point
+  b : @r2.Point
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LatLng {
+  lat : @s1.Angle
+  lng : @s1.Angle
+}
+pub fn LatLng::approx_equal(Self, Self, max_error? : Double) -> Bool
+pub fn LatLng::distance(Self, Self) -> @s1.Angle
+pub fn LatLng::distance_km(Self, Self) -> Double
+pub fn LatLng::from_degrees(Double, Double) -> Self
+pub fn LatLng::from_point(Point) -> Self
+pub fn LatLng::from_radians(Double, Double) -> Self
+pub fn LatLng::is_valid(Self) -> Bool
+pub fn LatLng::new(@s1.Angle, @s1.Angle) -> Self
+pub fn LatLng::normalized(Self) -> Self
+pub fn LatLng::to_point(Self) -> Point
+pub impl Show for LatLng
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Metric {
+  dim : Int32
+  deriv : Double
+}
+pub fn Metric::closest_level(Self, Double) -> Int32
+pub fn Metric::max_level(Self, Double) -> Int32
+pub fn Metric::min_level(Self, Double) -> Int32
+pub fn Metric::value(Self, Int32) -> Double
+
+#derive(Compare, Eq, @debug.Debug)
+pub(all) struct Point {
+  vec : @r3.Vector
+}
+pub fn Point::approx_equal(Self, Self, max_error? : Double) -> Bool
+pub fn Point::distance(Self, Self) -> @s1.Angle
+pub fn Point::from_coords(Double, Double, Double) -> Self
+pub fn Point::from_vec(@r3.Vector) -> Self
+pub fn Point::is_unit(Self) -> Bool
+pub fn Point::normalize(Self) -> Self
+pub fn Point::origin() -> Self
+pub fn Point::point_cross(Self, Self) -> Self
+pub fn Point::reference_dir(Self) -> Self
+pub fn Point::stable_angle(Self, Self) -> @s1.Angle
+pub fn Point::x(Self) -> Double
+pub fn Point::y(Self) -> Double
+pub fn Point::z(Self) -> Double
+pub impl Show for Point
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Rect {
+  lat : @r1.Interval
+  lng : @s1.Interval
+}
+pub fn Rect::add_point(Self, LatLng) -> Self
+pub fn Rect::approx_equal(Self, Self, max_error? : Double) -> Bool
+pub fn Rect::area(Self) -> Double
+pub fn Rect::cap_bound(Self) -> Cap
+pub fn Rect::cell_union_bound(Self) -> Array[CellID]
+pub fn Rect::center(Self) -> LatLng
+pub fn Rect::centroid(Self) -> Point
+pub fn Rect::contains(Self, Self) -> Bool
+pub fn Rect::contains_cell(Self, Cell) -> Bool
+pub fn Rect::contains_lat_lng(Self, LatLng) -> Bool
+pub fn Rect::contains_point(Self, Point) -> Bool
+pub fn Rect::distance_to_lat_lng(Self, LatLng) -> @s1.Angle
+pub fn Rect::empty() -> Self
+pub fn Rect::expanded(Self, LatLng) -> Self
+pub fn Rect::expanded_by_distance(Self, @s1.Angle) -> Self
+pub fn Rect::from_center_size(LatLng, LatLng) -> Self
+pub fn Rect::from_degrees(Double, Double, Double, Double) -> Self
+pub fn Rect::from_endpoints(LatLng, LatLng) -> Self
+pub fn Rect::from_lat_lng(LatLng) -> Self
+pub fn Rect::full() -> Self
+pub fn Rect::hi(Self) -> LatLng
+pub fn Rect::interior_contains(Self, Self) -> Bool
+pub fn Rect::interior_contains_lat_lng(Self, LatLng) -> Bool
+pub fn Rect::intersection(Self, Self) -> Self
+pub fn Rect::intersects(Self, Self) -> Bool
+pub fn Rect::intersects_cell(Self, Cell) -> Bool
+pub fn Rect::is_empty(Self) -> Bool
+pub fn Rect::is_full(Self) -> Bool
+pub fn Rect::is_point(Self) -> Bool
+pub fn Rect::is_valid(Self) -> Bool
+pub fn Rect::lo(Self) -> LatLng
+pub fn Rect::new(@r1.Interval, @s1.Interval) -> Self
+pub fn Rect::polar_closure(Self) -> Self
+pub fn Rect::rect_bound(Self) -> Self
+pub fn Rect::size(Self) -> LatLng
+pub fn Rect::union(Self, Self) -> Self
+pub fn Rect::vertex(Self, Int32) -> LatLng
+pub impl Show for Rect
+
+// Type aliases
+
+// Traits

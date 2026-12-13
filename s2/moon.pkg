@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/core/math",
+  "moonbitlang/core/double",
+  "fantastic357/moons2/r1",
+  "fantastic357/moons2/r2",
+  "fantastic357/moons2/r3",
+  "fantastic357/moons2/s1",
+}

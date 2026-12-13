@@ -218,6 +218,26 @@ pub fn ChordAngle::tan(self : ChordAngle) -> Double {
 }
 
 ///|
+/// Returns the smaller of two chord angles.
+pub fn ChordAngle::min(self : ChordAngle, other : ChordAngle) -> ChordAngle {
+  if self.0 < other.0 {
+    self
+  } else {
+    other
+  }
+}
+
+///|
+/// Returns the larger of two chord angles.
+pub fn ChordAngle::max(self : ChordAngle, other : ChordAngle) -> ChordAngle {
+  if self.0 > other.0 {
+    self
+  } else {
+    other
+  }
+}
+
+///|
 pub impl Add for ChordAngle with fn add(self, other) {
   self.add_chord(other)
 }
