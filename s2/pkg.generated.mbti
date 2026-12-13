@@ -68,6 +68,8 @@ pub fn edge_true_centroid(Point, Point) -> Point
 
 pub fn exact_sign(Point, Point, Point, Bool) -> Direction
 
+pub fn expand_for_subregions(Rect) -> Rect
+
 pub fn expensive_sign(Point, Point, Point) -> Direction
 
 pub fn face_from_vec(@r3.Vector) -> Int32
@@ -180,9 +182,30 @@ pub fn valid_face_xyz_to_uv(Int32, @r3.Vector) -> (Double, Double)
 
 pub fn vertex_crossing(Point, Point, Point, Point) -> Bool
 
+pub fn wedge_contains(Point, Point, Point, Point, Point) -> Bool
+
+pub fn wedge_intersects(Point, Point, Point, Point, Point) -> Bool
+
+pub fn wedge_relation(Point, Point, Point, Point, Point) -> WedgeRel
+
 pub fn xyz_to_face_uv(@r3.Vector) -> (Int32, Double, Double)
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub suberror S2Error {
+  NonUnitVertex(Int32)
+  TooFewVertices(Int32)
+  DegenerateEdge(Int32)
+  AntipodalVertices(Int32, Int32)
+  DuplicateVertex(Int32, Int32)
+  SelfIntersecting(Int32, Int32)
+  EmptyLoopInPolygon(Int32)
+  FullLoopInNonFullPolygon(Int32)
+  InvalidLoopDepth(Int32, Int32)
+  InvalidLoopNesting(Int32, Int32)
+  LoopsCross(Int32, Int32)
+}
+pub impl Show for S2Error
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -415,6 +438,56 @@ pub fn LatLng::to_point(Self) -> Point
 pub impl Show for LatLng
 
 #derive(Eq, @debug.Debug)
+pub struct Loop {
+  mut vertices : Array[Point]
+  mut origin_inside : Bool
+  mut depth : Int32
+  mut bound : Rect
+  mut subregion_bound : Rect
+}
+pub fn Loop::area(Self) -> Double
+pub fn Loop::boundary_equal(Self, Self) -> Bool
+pub fn Loop::canonical_first_vertex(Self) -> (Int32, Int32)
+pub fn Loop::cap_bound(Self) -> Cap
+pub fn Loop::cell_union_bound(Self) -> Array[CellID]
+pub fn Loop::centroid(Self) -> Point
+pub fn Loop::clone(Self) -> Self
+pub fn Loop::contains_cell(Self, Cell) -> Bool
+pub fn Loop::contains_loop(Self, Self) -> Bool
+pub fn Loop::contains_nested(Self, Self) -> Bool
+pub fn Loop::contains_origin(Self) -> Bool
+pub fn Loop::contains_point(Self, Point) -> Bool
+pub fn Loop::depth(Self) -> Int32
+pub fn Loop::distance(Self, Point) -> @s1.Angle
+pub fn Loop::distance_to_boundary(Self, Point) -> @s1.Angle
+pub fn Loop::empty() -> Self
+pub fn Loop::from_cell(Cell) -> Self
+pub fn Loop::from_lat_lngs(Array[LatLng]) -> Self
+pub fn Loop::from_points(Array[Point]) -> Self
+pub fn Loop::full() -> Self
+pub fn Loop::intersects_cell(Self, Cell) -> Bool
+pub fn Loop::intersects_loop(Self, Self) -> Bool
+pub fn Loop::invert(Self) -> Unit
+pub fn Loop::is_empty(Self) -> Bool
+pub fn Loop::is_empty_or_full(Self) -> Bool
+pub fn Loop::is_full(Self) -> Bool
+pub fn Loop::is_hole(Self) -> Bool
+pub fn Loop::is_normalized(Self) -> Bool
+pub fn Loop::normalize(Self) -> Unit
+pub fn Loop::num_edges(Self) -> Int32
+pub fn Loop::num_vertices(Self) -> Int32
+pub fn Loop::oriented_vertex(Self, Int32) -> Point
+pub fn Loop::project(Self, Point) -> Point
+pub fn Loop::project_to_boundary(Self, Point) -> Point
+pub fn Loop::rect_bound(Self) -> Rect
+pub fn Loop::regular_loop(Point, @s1.Angle, Int32) -> Self
+pub fn Loop::sign(Self) -> Int32
+pub fn Loop::turning_angle(Self) -> Double
+pub fn Loop::validate(Self) -> Unit raise S2Error
+pub fn Loop::vertex(Self, Int32) -> Point
+pub fn Loop::vertices(Self) -> Array[Point]
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Metric {
   dim : Int32
   deriv : Double
@@ -442,6 +515,74 @@ pub fn Point::x(Self) -> Double
 pub fn Point::y(Self) -> Double
 pub fn Point::z(Self) -> Double
 pub impl Show for Point
+
+#derive(Eq, @debug.Debug)
+pub struct Polygon {
+  mut loops : Array[Loop]
+  mut has_holes : Bool
+  mut num_vertices : Int32
+  mut num_edges : Int32
+  mut bound : Rect
+  mut subregion_bound : Rect
+}
+pub fn Polygon::area(Self) -> Double
+pub fn Polygon::cap_bound(Self) -> Cap
+pub fn Polygon::cell_union_bound(Self) -> Array[CellID]
+pub fn Polygon::centroid(Self) -> Point
+pub fn Polygon::contains_cell(Self, Cell) -> Bool
+pub fn Polygon::contains_point(Self, Point) -> Bool
+pub fn Polygon::contains_polygon(Self, Self) -> Bool
+pub fn Polygon::distance(Self, Point) -> @s1.Angle
+pub fn Polygon::distance_to_boundary(Self, Point) -> @s1.Angle
+pub fn Polygon::empty() -> Self
+pub fn Polygon::from_cell(Cell) -> Self
+pub fn Polygon::from_loops(Array[Loop]) -> Self
+pub fn Polygon::from_oriented_loops(Array[Loop]) -> Self
+pub fn Polygon::full() -> Self
+pub fn Polygon::intersects_cell(Self, Cell) -> Bool
+pub fn Polygon::intersects_polygon(Self, Self) -> Bool
+pub fn Polygon::invert(Self) -> Unit
+pub fn Polygon::is_empty(Self) -> Bool
+pub fn Polygon::is_full(Self) -> Bool
+pub fn Polygon::last_descendant(Self, Int32) -> Int32
+pub fn Polygon::loop_at(Self, Int32) -> Loop
+pub fn Polygon::loops(Self) -> Array[Loop]
+pub fn Polygon::num_edges(Self) -> Int32
+pub fn Polygon::num_loops(Self) -> Int32
+pub fn Polygon::num_vertices(Self) -> Int32
+pub fn Polygon::parent(Self, Int32) -> Int32?
+pub fn Polygon::rect_bound(Self) -> Rect
+pub fn Polygon::validate(Self) -> Unit raise S2Error
+
+#derive(Eq, @debug.Debug)
+pub struct Polyline {
+  vertices : Array[Point]
+}
+pub fn Polyline::approx_equal(Self, Self, max_error? : Double) -> Bool
+pub fn Polyline::cap_bound(Self) -> Cap
+pub fn Polyline::cell_union_bound(Self) -> Array[CellID]
+pub fn Polyline::centroid(Self) -> Point
+pub fn Polyline::contains_cell(Self, Cell) -> Bool
+pub fn Polyline::contains_point(Self, Point) -> Bool
+pub fn Polyline::empty() -> Self
+pub fn Polyline::from_lat_lngs(Array[LatLng]) -> Self
+pub fn Polyline::from_points(Array[Point]) -> Self
+pub fn Polyline::interpolate(Self, Double) -> (Point, Int32)
+pub fn Polyline::intersects(Self, Self) -> Bool
+pub fn Polyline::intersects_cell(Self, Cell) -> Bool
+pub fn Polyline::is_empty(Self) -> Bool
+pub fn Polyline::is_on_right(Self, Point) -> Bool
+pub fn Polyline::length(Self) -> @s1.Angle
+pub fn Polyline::num_edges(Self) -> Int32
+pub fn Polyline::num_vertices(Self) -> Int32
+pub fn Polyline::project(Self, Point) -> (Point, Int32)
+pub fn Polyline::rect_bound(Self) -> Rect
+pub fn Polyline::reverse(Self) -> Unit
+pub fn Polyline::subsample_vertices(Self, @s1.Angle) -> Array[Int32]
+pub fn Polyline::uninterpolate(Self, Point, Int32) -> Double
+pub fn Polyline::validate(Self) -> Unit raise S2Error
+pub fn Polyline::vertex(Self, Int32) -> Point
+pub fn Polyline::vertices(Self) -> Array[Point]
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Rect {
@@ -486,6 +627,24 @@ pub fn Rect::size(Self) -> LatLng
 pub fn Rect::union(Self, Self) -> Self
 pub fn Rect::vertex(Self, Int32) -> LatLng
 pub impl Show for Rect
+
+pub struct RectBounder {
+  mut a : Point
+  mut a_ll : LatLng
+  mut bound : Rect
+}
+pub fn RectBounder::add_point(Self, Point) -> Unit
+pub fn RectBounder::new() -> Self
+pub fn RectBounder::rect_bound(Self) -> Rect
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WedgeRel {
+  WedgeEquals
+  WedgeProperlyContains
+  WedgeIsProperlyContained
+  WedgeProperlyOverlaps
+  WedgeIsDisjoint
+}
 
 // Type aliases
 

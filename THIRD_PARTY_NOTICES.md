@@ -62,6 +62,7 @@ Each source file below carries a prominent header citing the upstream `golang/ge
 | `s2/cellunion.mbt` | `s2/cellunion.go` | Normalized sorted `CellID` set algebra |
 | `s2/predicates.mbt` | `s2/predicates.go` | `triage_sign`, exact `BigInt` sign, Simulation of Simplicity |
 | `s2/edge.mbt` | `s2/edge_crosser.go`, `s2/edge_crossings.go`, `s2/edge_distances.go`, `s2/edge_clipping.go` | Crossing predicates, intersection, arc distance, face clipping |
+| `s2/rect_bounder.mbt` | `s2/rect_bounder.go`, `s2/wedge_relations.go` | Great-circle latitude-extrema bounder, subregion expansion, wedge relations |
 | `s2/loop.mbt` | `s2/loop.go` | Spherical simple loop, containment, area, bounds |
 | `s2/polyline.mbt` | `s2/polyline.go` | Spherical polyline length, projection, intersection |
 | `s2/polygon.mbt` | `s2/polygon.go` | Multi-loop hierarchical polygon (shells + holes) |
