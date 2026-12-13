@@ -1,0 +1,5 @@
+import {
+  "moonbitlang/core/json",
+  "fantastic357/moons2/s1",
+  "fantastic357/moons2/s2",
+}

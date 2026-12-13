@@ -1,0 +1,99 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "fantastic357/moons2"
+
+import {
+  "fantastic357/moons2/geojson",
+  "fantastic357/moons2/r1",
+  "fantastic357/moons2/r2",
+  "fantastic357/moons2/r3",
+  "fantastic357/moons2/s1",
+  "fantastic357/moons2/s2",
+}
+
+// Values
+pub const EARTH_RADIUS_KM : Double = 6371.01
+
+pub const MAX_LEVEL : Int32 = 30
+
+pub fn cap_from_degrees_km(Double, Double, Double) -> @s2.Cap
+
+pub fn cell_id_from_degrees(Double, Double, level? : Int32) -> @s2.CellID
+
+pub fn cell_id_from_token(String) -> @s2.CellID
+
+pub fn cell_union_to_geojson(@s2.CellUnion) -> String
+
+pub fn[R : @s2.Region] cover_region(R, min_level? : Int32, max_level? : Int32, level_mod? : Int32, max_cells? : Int32) -> @s2.CellUnion
+
+pub fn distance_km(Double, Double, Double, Double) -> Double
+
+pub fn[R : @s2.Region] interior_cover_region(R, min_level? : Int32, max_level? : Int32, level_mod? : Int32, max_cells? : Int32) -> @s2.CellUnion
+
+pub fn lat_lng_degrees(Double, Double) -> @s2.LatLng
+
+pub fn parse_geojson(String) -> @geojson.GeoDocument raise @geojson.GeoJsonError
+
+pub fn parse_geojson_polygon(String) -> @s2.Polygon raise @geojson.GeoJsonError
+
+pub fn point_from_degrees(Double, Double) -> @s2.Point
+
+pub fn r1_interval(Double, Double) -> @r1.Interval
+
+pub fn r2_point(Double, Double) -> @r2.Point
+
+pub fn r3_vector(Double, Double, Double) -> @r3.Vector
+
+pub fn rect_from_degrees(Double, Double, Double, Double) -> @s2.Rect
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @s1 {type Angle}
+
+pub using @s2 {type Cap}
+
+pub using @s2 {type Cell}
+
+pub using @s2 {type CellID}
+
+pub using @s2 {type CellIndex}
+
+pub using @s2 {type CellUnion}
+
+pub using @s1 {type ChordAngle}
+
+pub using @s2 {type Crossing}
+
+pub using @s2 {type Direction}
+
+pub using @geojson {type GeoDocument}
+
+pub using @geojson {type GeoFeature}
+
+pub using @geojson {type GeoGeometry}
+
+pub using @geojson {type GeoJsonError}
+
+pub using @s2 {type LatLng}
+
+pub using @s2 {type Loop}
+
+pub using @s2 {type Metric}
+
+pub using @s2 {type Point}
+
+pub using @s2 {type Polygon}
+
+pub using @s2 {type Polyline}
+
+pub using @s2 {type Rect}
+
+pub using @s2 {type RegionCoverer}
+
+pub using @s2 {type S2Error}
+
+pub using @s2 {trait Region}
+
+// Traits

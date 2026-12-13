@@ -1,0 +1,80 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "fantastic357/moons2/geojson"
+
+import {
+  "fantastic357/moons2/s2",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn cap_to_feature_json(@s2.Cap, segments? : Int32) -> @json.Json
+
+pub fn cell_to_feature_json(@s2.Cell) -> @json.Json
+
+pub fn cell_union_to_feature_collection(@s2.CellUnion) -> @json.Json
+
+pub fn document_from_json(@json.Json) -> GeoDocument raise GeoJsonError
+
+pub fn geometry_from_json(@json.Json) -> GeoGeometry raise GeoJsonError
+
+pub fn lat_lng_to_json(@s2.LatLng) -> @json.Json
+
+pub fn loop_to_json(@s2.Loop) -> @json.Json
+
+pub fn parse(String) -> GeoDocument raise GeoJsonError
+
+pub fn parse_geometry(String) -> GeoGeometry raise GeoJsonError
+
+pub fn parse_lat_lng(String) -> @s2.LatLng raise GeoJsonError
+
+pub fn parse_polygon(String) -> @s2.Polygon raise GeoJsonError
+
+pub fn parse_polyline(String) -> @s2.Polyline raise GeoJsonError
+
+pub fn point_to_json(@s2.Point) -> @json.Json
+
+pub fn polygon_to_json(@s2.Polygon) -> @json.Json
+
+pub fn polyline_to_json(@s2.Polyline) -> @json.Json
+
+pub fn rect_to_feature_json(@s2.Rect) -> @json.Json
+
+pub fn to_geojson_string(@json.Json) -> String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror GeoJsonError {
+  InvalidJson(String)
+  MissingField(String)
+  InvalidType(String)
+  UnsupportedGeometry(String)
+  InvalidCoordinates(String)
+  InvalidRing(String)
+}
+pub impl Show for GeoJsonError
+
+// Types and methods
+pub enum GeoDocument {
+  Geometry(GeoGeometry)
+  Feature(GeoFeature)
+  FeatureCollection(Array[GeoFeature])
+}
+
+pub(all) struct GeoFeature {
+  geometry : GeoGeometry
+  properties : Map[String, @json.Json]
+  id : String?
+}
+
+pub enum GeoGeometry {
+  Point(@s2.LatLng)
+  LineString(@s2.Polyline)
+  Polygon(@s2.Polygon)
+  MultiPolygon(Array[@s2.Polygon])
+  GeometryCollection(Array[GeoGeometry])
+}
+
+// Type aliases
+
+// Traits
