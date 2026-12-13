@@ -84,6 +84,8 @@ pub fn face_xyz_to_uv(Int32, Point) -> (Double, Double)?
 
 pub fn face_xyz_to_uvw(Int32, Point) -> Point
 
+pub fn[R : Region] flood_fill_region_covering(R, CellID) -> Array[CellID]
+
 pub fn girard_area(Point, Point, Point) -> Double
 
 pub fn ij_to_st_min(Int32) -> Double
@@ -145,6 +147,8 @@ pub fn sign(Point, Point, Point) -> Bool
 pub fn sign_dot_prod(Point, Point) -> Int32
 
 pub fn signed_area(Point, Point, Point) -> Double
+
+pub fn[R : Region] simple_region_covering(R, Point, Int32) -> Array[CellID]
 
 pub fn size_ij(Int32) -> Int32
 
@@ -246,6 +250,7 @@ pub fn Cap::is_valid(Self) -> Bool
 pub fn Cap::radius(Self) -> @s1.Angle
 pub fn Cap::rect_bound(Self) -> Rect
 pub fn Cap::union(Self, Self) -> Self
+pub impl Region for Cap
 pub impl Show for Cap
 
 #derive(Eq, @debug.Debug)
@@ -286,6 +291,7 @@ pub fn Cell::size_ij(Self) -> Int32
 pub fn Cell::size_st(Self) -> Double
 pub fn Cell::vertex(Self, Int32) -> Point
 pub fn Cell::vertex_raw(Self, Int32) -> Point
+pub impl Region for Cell
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct CellID(UInt64)
@@ -342,6 +348,44 @@ pub fn CellID::to_token(Self) -> String
 pub fn CellID::vertex_neighbors(Self, Int32) -> Array[Self]
 pub impl Show for CellID
 
+pub struct CellIndex {
+  // private fields
+}
+pub fn CellIndex::add(Self, CellID, Int32) -> Unit
+pub fn CellIndex::add_cell_union(Self, CellUnion, Int32) -> Unit
+pub fn CellIndex::build(Self) -> Unit
+pub fn CellIndex::clear(Self) -> Unit
+pub fn CellIndex::contents_iterator(Self) -> CellIndexContentsIterator
+pub fn CellIndex::intersecting_labels(Self, CellUnion) -> Array[Int32]
+pub fn CellIndex::intersecting_labels_for_cell(Self, CellID) -> Array[Int32]
+pub fn CellIndex::intersecting_labels_for_point(Self, Point) -> Array[Int32]
+pub fn CellIndex::new() -> Self
+pub fn CellIndex::non_empty_range_iterator(Self) -> CellIndexRangeIterator
+pub fn CellIndex::num_cells(Self) -> Int32
+pub fn CellIndex::range_iterator(Self) -> CellIndexRangeIterator
+pub fn CellIndex::visit_intersecting_cells(Self, CellUnion, (CellID, Int32) -> Bool) -> Unit
+
+pub struct CellIndexContentsIterator {
+  // private fields
+}
+pub fn CellIndexContentsIterator::cell_id(Self) -> CellID
+pub fn CellIndexContentsIterator::clear(Self) -> Unit
+pub fn CellIndexContentsIterator::done(Self) -> Bool
+pub fn CellIndexContentsIterator::label(Self) -> Int32
+pub fn CellIndexContentsIterator::next(Self) -> Unit
+pub fn CellIndexContentsIterator::start_union(Self, CellIndexRangeIterator) -> Unit
+
+pub struct CellIndexRangeIterator {
+  // private fields
+}
+pub fn CellIndexRangeIterator::begin(Self) -> Unit
+pub fn CellIndexRangeIterator::done(Self) -> Bool
+pub fn CellIndexRangeIterator::is_empty(Self) -> Bool
+pub fn CellIndexRangeIterator::limit_id(Self) -> CellID
+pub fn CellIndexRangeIterator::next(Self) -> Unit
+pub fn CellIndexRangeIterator::seek(Self, CellID) -> Unit
+pub fn CellIndexRangeIterator::start_id(Self) -> CellID
+
 #derive(Eq, @debug.Debug)
 pub struct CellUnion {
   mut cell_ids : Array[CellID]
@@ -377,6 +421,7 @@ pub fn CellUnion::length(Self) -> Int32
 pub fn CellUnion::normalize(Self) -> Unit
 pub fn CellUnion::rect_bound(Self) -> Rect
 pub fn CellUnion::union(Self, Self) -> Self
+pub impl Region for CellUnion
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Crossing {
@@ -486,6 +531,7 @@ pub fn Loop::turning_angle(Self) -> Double
 pub fn Loop::validate(Self) -> Unit raise S2Error
 pub fn Loop::vertex(Self, Int32) -> Point
 pub fn Loop::vertices(Self) -> Array[Point]
+pub impl Region for Loop
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Metric {
@@ -502,18 +548,25 @@ pub(all) struct Point {
   vec : @r3.Vector
 }
 pub fn Point::approx_equal(Self, Self, max_error? : Double) -> Bool
+pub fn Point::cap_bound(Self) -> Cap
+pub fn Point::cell_union_bound(Self) -> Array[CellID]
+pub fn Point::contains_cell(Self, Cell) -> Bool
+pub fn Point::contains_point(Self, Self) -> Bool
 pub fn Point::distance(Self, Self) -> @s1.Angle
 pub fn Point::from_coords(Double, Double, Double) -> Self
 pub fn Point::from_vec(@r3.Vector) -> Self
+pub fn Point::intersects_cell(Self, Cell) -> Bool
 pub fn Point::is_unit(Self) -> Bool
 pub fn Point::normalize(Self) -> Self
 pub fn Point::origin() -> Self
 pub fn Point::point_cross(Self, Self) -> Self
+pub fn Point::rect_bound(Self) -> Rect
 pub fn Point::reference_dir(Self) -> Self
 pub fn Point::stable_angle(Self, Self) -> @s1.Angle
 pub fn Point::x(Self) -> Double
 pub fn Point::y(Self) -> Double
 pub fn Point::z(Self) -> Double
+pub impl Region for Point
 pub impl Show for Point
 
 #derive(Eq, @debug.Debug)
@@ -553,6 +606,7 @@ pub fn Polygon::num_vertices(Self) -> Int32
 pub fn Polygon::parent(Self, Int32) -> Int32?
 pub fn Polygon::rect_bound(Self) -> Rect
 pub fn Polygon::validate(Self) -> Unit raise S2Error
+pub impl Region for Polygon
 
 #derive(Eq, @debug.Debug)
 pub struct Polyline {
@@ -583,6 +637,7 @@ pub fn Polyline::uninterpolate(Self, Point, Int32) -> Double
 pub fn Polyline::validate(Self) -> Unit raise S2Error
 pub fn Polyline::vertex(Self, Int32) -> Point
 pub fn Polyline::vertices(Self) -> Array[Point]
+pub impl Region for Polyline
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Rect {
@@ -626,6 +681,7 @@ pub fn Rect::rect_bound(Self) -> Self
 pub fn Rect::size(Self) -> LatLng
 pub fn Rect::union(Self, Self) -> Self
 pub fn Rect::vertex(Self, Int32) -> LatLng
+pub impl Region for Rect
 pub impl Show for Rect
 
 pub struct RectBounder {
@@ -636,6 +692,22 @@ pub struct RectBounder {
 pub fn RectBounder::add_point(Self, Point) -> Unit
 pub fn RectBounder::new() -> Self
 pub fn RectBounder::rect_bound(Self) -> Rect
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RegionCoverer {
+  min_level : Int32
+  max_level : Int32
+  level_mod : Int32
+  max_cells : Int32
+}
+pub fn RegionCoverer::canonicalize_covering(Self, CellUnion) -> CellUnion
+pub fn[R : Region] RegionCoverer::cell_union(Self, R) -> CellUnion
+pub fn[R : Region] RegionCoverer::covering(Self, R) -> CellUnion
+pub fn[R : Region] RegionCoverer::fast_covering(Self, R) -> CellUnion
+pub fn[R : Region] RegionCoverer::interior_cell_union(Self, R) -> CellUnion
+pub fn[R : Region] RegionCoverer::interior_covering(Self, R) -> CellUnion
+pub fn RegionCoverer::is_canonical(Self, CellUnion) -> Bool
+pub fn RegionCoverer::new(min_level? : Int32, max_level? : Int32, level_mod? : Int32, max_cells? : Int32) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum WedgeRel {
@@ -649,3 +721,11 @@ pub(all) enum WedgeRel {
 // Type aliases
 
 // Traits
+pub(open) trait Region {
+  fn cap_bound(Self) -> Cap
+  fn rect_bound(Self) -> Rect
+  fn contains_cell(Self, Cell) -> Bool
+  fn intersects_cell(Self, Cell) -> Bool
+  fn contains_point(Self, Point) -> Bool
+  fn cell_union_bound(Self) -> Array[CellID]
+}
