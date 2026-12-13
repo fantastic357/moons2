@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "fantastic357/moons2" @lib,
+  "fantastic357/moons2/s1",
+  "fantastic357/moons2/s2",
+  "fantastic357/moons2/geojson",
+}
+
+pkgtype(kind: "executable")

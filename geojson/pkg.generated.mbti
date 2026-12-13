@@ -52,6 +52,7 @@ pub suberror GeoJsonError {
   InvalidCoordinates(String)
   InvalidRing(String)
 }
+pub fn GeoJsonError::to_string(Self) -> String
 pub impl Show for GeoJsonError
 
 // Types and methods

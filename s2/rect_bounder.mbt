@@ -66,6 +66,11 @@ pub impl Show for S2Error with fn output(self, logger) {
 }
 
 ///|
+pub fn S2Error::to_string(self : S2Error) -> String {
+  Show::to_string(self)
+}
+
+///|
 /// Computes a conservative latitude-longitude bounding rectangle for a chain of
 /// geodesic edges `(v0, v1, v2, ...)` on the unit sphere, accounting for interior
 /// latitude extrema along great-circle arcs and floating-point rounding error.

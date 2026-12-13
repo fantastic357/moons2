@@ -39,6 +39,11 @@ pub impl Show for GeoJsonError with fn output(self, logger) {
 }
 
 ///|
+pub fn GeoJsonError::to_string(self : GeoJsonError) -> String {
+  Show::to_string(self)
+}
+
+///|
 /// Decoded S2 geometry from a GeoJSON Geometry object.
 pub enum GeoGeometry {
   Point(@s2.LatLng)

@@ -209,6 +209,7 @@ pub suberror S2Error {
   InvalidLoopNesting(Int32, Int32)
   LoopsCross(Int32, Int32)
 }
+pub fn S2Error::to_string(Self) -> String
 pub impl Show for S2Error
 
 // Types and methods
