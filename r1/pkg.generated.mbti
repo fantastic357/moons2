@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "fantastic357/moons2/r1"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const EPSILON : Double = 1.0e-15
+
+pub const MACHINE_EPSILON64 : Double = 2.220446049250313080847263336181640625e-16
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Interval {
+  lo : Double
+  hi : Double
+}
+pub fn Interval::add_point(Self, Double) -> Self
+pub fn Interval::approx_equal(Self, Self, max_error? : Double) -> Bool
+pub fn Interval::center(Self) -> Double
+pub fn Interval::clamp_point(Self, Double) -> Double
+pub fn Interval::contains(Self, Double) -> Bool
+pub fn Interval::contains_interval(Self, Self) -> Bool
+pub fn Interval::directed_hausdorff_distance(Self, Self) -> Double
+pub fn Interval::empty() -> Self
+pub fn Interval::equal(Self, Self) -> Bool
+pub fn Interval::expanded(Self, Double) -> Self
+pub fn Interval::from_point(Double) -> Self
+pub fn Interval::from_point_pair(Double, Double) -> Self
+pub fn Interval::interior_contains(Self, Double) -> Bool
+pub fn Interval::interior_contains_interval(Self, Self) -> Bool
+pub fn Interval::interior_intersects(Self, Self) -> Bool
+pub fn Interval::intersection(Self, Self) -> Self
+pub fn Interval::intersects(Self, Self) -> Bool
+pub fn Interval::is_empty(Self) -> Bool
+pub fn Interval::length(Self) -> Double
+pub fn Interval::new(Double, Double) -> Self
+pub fn Interval::union(Self, Self) -> Self
+pub impl Show for Interval
+
+// Type aliases
+
+// Traits

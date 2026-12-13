@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "fantastic357/moons2/r2"
+
+import {
+  "fantastic357/moons2/r1",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Point {
+  x : Double
+  y : Double
+}
+pub fn Point::add(Self, Self) -> Self
+pub fn Point::cross(Self, Self) -> Double
+pub fn Point::dot(Self, Self) -> Double
+pub fn Point::mul(Self, Double) -> Self
+pub fn Point::new(Double, Double) -> Self
+pub fn Point::norm(Self) -> Double
+pub fn Point::normalize(Self) -> Self
+pub fn Point::ortho(Self) -> Self
+pub fn Point::sub(Self, Self) -> Self
+pub impl Show for Point
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Rect {
+  x : @r1.Interval
+  y : @r1.Interval
+}
+pub fn Rect::add_point(Self, Point) -> Self
+pub fn Rect::add_rect(Self, Self) -> Self
+pub fn Rect::approx_equal(Self, Self) -> Bool
+pub fn Rect::center(Self) -> Point
+pub fn Rect::clamp_point(Self, Point) -> Point
+pub fn Rect::contains(Self, Self) -> Bool
+pub fn Rect::contains_point(Self, Point) -> Bool
+pub fn Rect::empty() -> Self
+pub fn Rect::expanded(Self, Point) -> Self
+pub fn Rect::expanded_by_margin(Self, Double) -> Self
+pub fn Rect::from_center_size(Point, Point) -> Self
+pub fn Rect::from_points(Array[Point]) -> Self
+pub fn Rect::hi(Self) -> Point
+pub fn Rect::interior_contains(Self, Self) -> Bool
+pub fn Rect::interior_contains_point(Self, Point) -> Bool
+pub fn Rect::interior_intersects(Self, Self) -> Bool
+pub fn Rect::intersection(Self, Self) -> Self
+pub fn Rect::intersects(Self, Self) -> Bool
+pub fn Rect::is_empty(Self) -> Bool
+pub fn Rect::is_valid(Self) -> Bool
+pub fn Rect::lo(Self) -> Point
+pub fn Rect::new(@r1.Interval, @r1.Interval) -> Self
+pub fn Rect::size(Self) -> Point
+pub fn Rect::union(Self, Self) -> Self
+pub fn Rect::vertex_ij(Self, Int32, Int32) -> Point
+pub fn Rect::vertices(Self) -> FixedArray[Point]
+pub impl Show for Rect
+
+// Type aliases
+
+// Traits

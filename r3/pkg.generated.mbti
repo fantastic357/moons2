@@ -1,0 +1,86 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "fantastic357/moons2/r3"
+
+import {
+  "fantastic357/moons2/s1",
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Axis {
+  XAxis
+  YAxis
+  ZAxis
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Dyadic {
+  mant : @bigint.BigInt
+  exp : Int32
+}
+pub fn Dyadic::add(Self, Self) -> Self
+pub fn Dyadic::cmp(Self, Self) -> Int32
+pub fn Dyadic::from_double(Double) -> Self
+pub fn Dyadic::is_zero(Self) -> Bool
+pub fn Dyadic::mul(Self, Self) -> Self
+pub fn Dyadic::neg(Self) -> Self
+pub fn Dyadic::sign(Self) -> Int32
+pub fn Dyadic::sub(Self, Self) -> Self
+pub fn Dyadic::to_double(Self) -> Double
+pub fn Dyadic::zero() -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct PreciseVector {
+  x : Dyadic
+  y : Dyadic
+  z : Dyadic
+}
+pub fn PreciseVector::add(Self, Self) -> Self
+pub fn PreciseVector::cross(Self, Self) -> Self
+pub fn PreciseVector::dot(Self, Self) -> Dyadic
+pub fn PreciseVector::from_vector(Vector) -> Self
+pub fn PreciseVector::is_zero(Self) -> Bool
+pub fn PreciseVector::norm2(Self) -> Dyadic
+pub fn PreciseVector::sub(Self, Self) -> Self
+pub fn PreciseVector::to_vector(Self) -> Vector
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Vector {
+  x : Double
+  y : Double
+  z : Double
+}
+pub fn Vector::abs(Self) -> Self
+pub fn Vector::add(Self, Self) -> Self
+pub fn Vector::angle(Self, Self) -> @s1.Angle
+pub fn Vector::approx_equal(Self, Self, max_error? : Double) -> Bool
+pub fn Vector::cmp(Self, Self) -> Int32
+pub fn Vector::cross(Self, Self) -> Self
+pub fn Vector::distance(Self, Self) -> Double
+pub fn Vector::dot(Self, Self) -> Double
+pub fn Vector::is_unit(Self) -> Bool
+pub fn Vector::largest_component(Self) -> Axis
+pub fn Vector::mul(Self, Double) -> Self
+pub fn Vector::new(Double, Double, Double) -> Self
+pub fn Vector::norm(Self) -> Double
+pub fn Vector::norm2(Self) -> Double
+pub fn Vector::normalize(Self) -> Self
+pub fn Vector::ortho(Self) -> Self
+pub fn Vector::smallest_component(Self) -> Axis
+pub fn Vector::sub(Self, Self) -> Self
+pub fn Vector::zero() -> Self
+pub impl Add for Vector
+pub impl Compare for Vector
+pub impl Neg for Vector
+pub impl Show for Vector
+pub impl Sub for Vector
+
+// Type aliases
+
+// Traits

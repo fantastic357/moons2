@@ -1,0 +1,112 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "fantastic357/moons2/s1"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const DEGREE : Double = 0.0174532925199
+
+pub const E5 : Double = 1.74532925199e-007
+
+pub const E6 : Double = 1.74532925199e-008
+
+pub const E7 : Double = 1.74532925199e-009
+
+pub const EPSILON : Double = 1.0e-15
+
+pub const MACHINE_EPSILON64 : Double = 2.220446049250313080847263336181640625e-16
+
+pub const RADIAN : Double = 1.0
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, @debug.Debug)
+pub(all) struct Angle(Double)
+pub fn Angle::abs(Self) -> Self
+pub fn Angle::approx_equal(Self, Self, max_error? : Double) -> Bool
+pub fn Angle::degrees(Self) -> Double
+pub fn Angle::e5(Self) -> Int32
+pub fn Angle::e6(Self) -> Int32
+pub fn Angle::e7(Self) -> Int32
+pub fn Angle::from_degrees(Double) -> Self
+pub fn Angle::from_e5(Int32) -> Self
+pub fn Angle::from_e6(Int32) -> Self
+pub fn Angle::from_e7(Int32) -> Self
+pub fn Angle::from_radians(Double) -> Self
+pub fn Angle::inf() -> Self
+pub fn Angle::is_inf(Self) -> Bool
+pub fn Angle::normalized(Self) -> Self
+pub fn Angle::radians(Self) -> Double
+pub impl Add for Angle
+pub impl Neg for Angle
+pub impl Show for Angle
+pub impl Sub for Angle
+
+#derive(Compare, Eq, @debug.Debug)
+pub(all) struct ChordAngle(Double)
+pub fn ChordAngle::add_chord(Self, Self) -> Self
+pub fn ChordAngle::angle(Self) -> Angle
+pub fn ChordAngle::cos(Self) -> Double
+pub fn ChordAngle::expanded(Self, Double) -> Self
+pub fn ChordAngle::from_angle(Angle) -> Self
+pub fn ChordAngle::from_squared_length(Double) -> Self
+pub fn ChordAngle::inf() -> Self
+pub fn ChordAngle::is_infinity(Self) -> Bool
+pub fn ChordAngle::is_special(Self) -> Bool
+pub fn ChordAngle::is_valid(Self) -> Bool
+pub fn ChordAngle::length2(Self) -> Double
+pub fn ChordAngle::max_angle_error(Self) -> Double
+pub fn ChordAngle::max_point_error(Self) -> Double
+pub fn ChordAngle::negative() -> Self
+pub fn ChordAngle::predecessor(Self) -> Self
+pub fn ChordAngle::right() -> Self
+pub fn ChordAngle::sin(Self) -> Double
+pub fn ChordAngle::sin2(Self) -> Double
+pub fn ChordAngle::straight() -> Self
+pub fn ChordAngle::sub_chord(Self, Self) -> Self
+pub fn ChordAngle::successor(Self) -> Self
+pub fn ChordAngle::tan(Self) -> Double
+pub fn ChordAngle::zero() -> Self
+pub impl Add for ChordAngle
+pub impl Show for ChordAngle
+pub impl Sub for ChordAngle
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Interval {
+  lo : Double
+  hi : Double
+}
+pub fn Interval::add_point(Self, Double) -> Self
+pub fn Interval::approx_equal(Self, Self, max_error? : Double) -> Bool
+pub fn Interval::center(Self) -> Double
+pub fn Interval::complement(Self) -> Self
+pub fn Interval::complement_center(Self) -> Double
+pub fn Interval::contains(Self, Double) -> Bool
+pub fn Interval::contains_interval(Self, Self) -> Bool
+pub fn Interval::directed_hausdorff_distance(Self, Self) -> Angle
+pub fn Interval::empty() -> Self
+pub fn Interval::expanded(Self, Double) -> Self
+pub fn Interval::from_endpoints(Double, Double) -> Self
+pub fn Interval::from_point_pair(Double, Double) -> Self
+pub fn Interval::full() -> Self
+pub fn Interval::interior_contains(Self, Double) -> Bool
+pub fn Interval::interior_contains_interval(Self, Self) -> Bool
+pub fn Interval::interior_intersects(Self, Self) -> Bool
+pub fn Interval::intersection(Self, Self) -> Self
+pub fn Interval::intersects(Self, Self) -> Bool
+pub fn Interval::invert(Self) -> Self
+pub fn Interval::is_empty(Self) -> Bool
+pub fn Interval::is_full(Self) -> Bool
+pub fn Interval::is_inverted(Self) -> Bool
+pub fn Interval::is_valid(Self) -> Bool
+pub fn Interval::length(Self) -> Double
+pub fn Interval::project(Self, Double) -> Double
+pub fn Interval::union(Self, Self) -> Self
+pub impl Show for Interval
+
+// Type aliases
+
+// Traits
