@@ -75,7 +75,7 @@ jobs:
 
       - name: Run Go golang/geo/s2 differential oracle (261 cases)
         env:
-          MOONS2_CLI: ${{ github.workspace }}/_build/native/release/build/cmd/moons2/moons2
+          MOONS2_CLI: ${{ github.workspace }}/_build/native/release/build/cmd/moons2/moons2.exe
         run: |
           cd scripts/diff_oracle_go
           go get github.com/golang/geo@b8a198b3c3177c46fe561c0de25393107c3e0124
