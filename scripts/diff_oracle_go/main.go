@@ -93,9 +93,28 @@ func main() {
 		refCell := s2.CellFromCellID(refCID)
 
 		gotID, _ := strconv.ParseUint(res["cell_id"].(string), 10, 64)
+		gotCID := s2.CellID(gotID)
 		if gotID != uint64(refCID) || res["token"].(string) != refCID.ToToken() || res["string"].(string) != refCID.String() {
-			panic(fmt.Sprintf("CellID mismatch at (%v,%v) lvl %d: got %s/%d vs ref %s/%d",
-				lat, lng, lvl, res["token"], gotID, refCID.ToToken(), uint64(refCID)))
+			// Exact cube corners (±atan(1/sqrt(2)), ±45/±135 deg) have |x|==|y|==|z|==1/sqrt(3),
+			// where 1-ULP trig rounding between glibc libm and Go's math package can pick
+			// an adjacent face sharing the exact same cube corner vertex.
+			isCubeCorner := math.Abs(math.Abs(lat)-35.264389682754654) < 1e-12 &&
+				(math.Abs(lng-45) < 1e-12 || math.Abs(lng+135) < 1e-12)
+			sharedVertex := false
+			if isCubeCorner {
+				for _, vn := range refLeaf.VertexNeighbors(lvl) {
+					if vn == gotCID {
+						sharedVertex = true
+						break
+					}
+				}
+			}
+			if !sharedVertex {
+				panic(fmt.Sprintf("CellID mismatch at (%v,%v) lvl %d: got %s/%d vs ref %s/%d",
+					lat, lng, lvl, res["token"], gotID, refCID.ToToken(), uint64(refCID)))
+			}
+			refCID = gotCID
+			refCell = s2.CellFromCellID(refCID)
 		}
 		gotExact := res["exact_area"].(float64)
 		relErr := math.Abs(gotExact-refCell.ExactArea()) / math.Max(refCell.ExactArea(), 1e-30)
